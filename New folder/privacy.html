@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Gizmo Studio</title>
+
+  <link rel="prefetch" href="index.html">
+  <link rel="prefetch" href="store.html">
+  <link rel="prefetch" href="category.html">
+  <link rel="prefetch" href="blog.html">
+  <link rel="prefetch" href="cart.html">
+  <link rel="prefetch" href="account.html">
+  <link rel="prefetch" href="contact.html">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { background: #0a0a0f; }
+    html, body { background-color: #0a0a0f; color: #ffffff; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: #0a0a0f;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ========== Navbar ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 1000;
+    }
+
+    .logo {
+      height: 90px;
+      width: auto;
+      margin-left: 100px;
+      transition: transform 0.25s;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 60px;
+      list-style: none;
+      height: 100%;
+      align-items: center;
+    }
+
+    .nav-links > li {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #cccccc;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transition: color 0.25s;
+      padding: 8px 0;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-links a .arrow {
+      display: inline-block;
+      margin-left: 4px;
+      vertical-align: middle;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links li:hover > a .arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a1f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 20px 24px;
+      min-width: 520px;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      z-index: 1001;
+    }
+
+    .nav-links li:hover .dropdown {
+      display: grid;
+    }
+
+    .dropdown-item {
+      padding: 10px 0;
+    }
+
+    .dropdown-item a {
+      display: block;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      text-decoration: none;
+    }
+
+    .dropdown-item a:hover {
+      color: #ff6b6b;
+    }
+
+    .dropdown-item p {
+      color: #999;
+      font-size: 12.5px;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .badge-new {
+      background: #e63946;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 8px;
+    }
+
+    .badge-free {
+      background: #2a2a35;
+      color: #aaa;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 8px;
+      border: 1px solid #444;
+    }
+
+    .dropdown-header {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 12px;
+      color: #888;
+      letter-spacing: 1px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .cta-btn {
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      will-change: auto;
+    }
+
+    .cta-btn:hover {
+      background: #c1121f;
+    }
+
+    /* ========== Privacy Content ========== */
+    .privacy-page {
+      padding: 150px 60px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .privacy-page h1 {
+      font-size: 3.6rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #ffffff;
+    }
+
+    .intro {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #bbbbbb;
+      max-width: 720px;
+      margin-bottom: 16px;
+    }
+
+    .last-updated {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #777;
+      margin-bottom: 50px;
+      text-transform: uppercase;
+    }
+
+    /* TOC Card */
+    .toc {
+      background: #14141a;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 60px;
+      max-width: 480px;
+    }
+
+    .toc-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: #888;
+      margin-bottom: 18px;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+    }
+
+    .toc li {
+      counter-increment: toc;
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #ddd;
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+    }
+
+    .toc li::before {
+      content: counter(toc, decimal-leading-zero);
+      color: #666;
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 24px;
+    }
+
+    .toc a {
+      color: #ddd;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .toc a:hover {
+      color: #ff6b6b;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 50px;
+      max-width: 780px;
+    }
+
+    .section h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #ffffff;
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+    }
+
+    .section h2 .num {
+      color: #e63946;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .section p {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #bbbbbb;
+      margin-bottom: 16px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .nav-links {
+        display: none;
+      }
+      .logo {
+        margin-left: 0;
+      }
+      .privacy-page {
+        padding: 110px 20px 60px;
+      }
+      .privacy-page h1 {
+        font-size: 2.5rem;
+      }
+    }
+
+  
+    .nav-links > li > a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .nav-links > li > a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 22px;
+      height: 2px;
+      width: 0;
+      background: #e63946;
+      border-radius: 1px;
+    }
+    .nav-links > li > a.active::after {
+      animation: navUnderline 0.4s ease forwards;
+    }
+    @keyframes navUnderline {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+  
+    .icon-btn {
+      position: relative;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      background: #e63946;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      line-height: 1;
+    }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">
+      <img src="logo.png" alt="Gizmo Studio" class="logo">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="#">COURSES</a></li>
+
+      <li>
+        <a href="store.html">STORE <svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+        <div class="dropdown">
+          <div class="dropdown-header">
+            <span>STORE</span>
+            <span>09 items</span>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Blender%20Add-ons">Blender Add-ons <span class="badge-new">NEW</span></a>
+            <p>Tools that remove the repetitive work from modelling</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Smart%20Materials">Smart Materials</a>
+            <p>Layered, parametric materials for Substance Painter</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Textures%20%26%20Patterns">Textures & Patterns</a>
+            <p>Seamless tileables, trims and stencil generators</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Alphas%20%26%20Brushes">Alphas & Brushes</a>
+            <p>Hard-surface alphas, grunge, stitches and IMM brushes</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Base%20Meshes">Base Meshes</a>
+            <p>Game-ready starting points at real-world scale</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Game%20Assets">Game Assets</a>
+            <p>Fully textured props and environment sets</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Substance%20Designer">Substance Designer</a>
+            <p>Node-by-node material build tutorials</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Tutorials">Tutorials</a>
+            <p>Single-project walkthroughs, start to finish</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Free%20Resources">Free Resources <span class="badge-free">FREE</span></a>
+            <p>Free tutorials and starter files</p>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="#">ASSETS</a></li>
+      <li><a href="#">STUDIO</a></li>
+      <li><a href="blog.html">BLOG</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="cart.html" class="icon-btn" title="Cart">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.4.4-.1 1.1.5 1.1H19M17 21a1 1 0 100-2 1 1 0 000 2zM9 21a1 1 0 100-2 1 1 0 000 2z"/>
+        </svg>
+      <span class="cart-badge" id="navCartBadge">0</span></a>
+      <a href="login.html" class="icon-btn" title="Account" style="text-decoration:none;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 0v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </a>
+      <button class="cta-btn">START LEARNING</button>
+    </div>
+  </nav>
+
+  <!-- Privacy Content -->
+  <div class="privacy-page">
+    <h1>Privacy Policy</h1>
+
+    <p class="intro">
+      Gizmo Studio is the data controller for this website. This page explains, in plain language, what we collect and why — including how we count visits, which is the part most sites describe least honestly.
+    </p>
+
+    <div class="last-updated">LAST UPDATED 19 AUGUST 2026</div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+      <div class="toc-title">ON THIS PAGE</div>
+      <ol>
+        <li><a href="#s01">What we collect</a></li>
+        <li><a href="#s02">How we count visits</a></li>
+        <li><a href="#s03">What we deliberately do not do</a></li>
+        <li><a href="#s04">Why we use it</a></li>
+        <li><a href="#s05">Legal basis</a></li>
+        <li><a href="#s06">Who we share it with</a></li>
+        <li><a href="#s07">How long we keep it</a></li>
+        <li><a href="#s08">Cookies, local storage and video</a></li>
+        <li><a href="#s09">Your rights</a></li>
+        <li><a href="#s10">Security</a></li>
+      </ol>
+    </div>
+
+    <!-- 01 -->
+    <div class="section" id="s01">
+      <h2><span class="num">01</span> What we collect</h2>
+      <p>When you buy something: your email address, your name if you give it, and the contents of your order. If you arrived through a tagged link that day, the order also records the campaign tags that were on it — utm_source, utm_medium, utm_campaign — so we can tell which of our own posts brought somebody here. Payment card details go directly to Stripe and never reach our servers.</p>
+      <p>When you create an account: your email address, your name if you give it, and a bcrypt hash of your password. We never hold the password itself, and the six-digit sign-in code we email you is stored only as a hash. Each sign-in also writes a session record, which holds your browser's user-agent string and, where our hosting provider reports it, the IP address the sign-in came from.</p>
+      <p>When you use the contact form: your name, your email address, the subject if you give one, and the message you write.</p>
+      <p>When you subscribe to the newsletter: your email address, and nothing else. Entering it does not put you on the list — we email that address one link, and until somebody clicks it we never send anything else to it. If you did not ask for the newsletter and got that email, someone typed your address into our form; ignore it and the request expires by itself within a week.</p>
+      <p>When you read a page: one row in our own analytics table. That is the part of a privacy policy usually covered by a sentence, so the next section sets it out field by field.</p>
+    </div>
+
+    <!-- 02 -->
+    <div class="section" id="s02">
+      <h2><span class="num">02</span> How we count visits</h2>
+      <p>Every page you open sends one short message to our own server. It records the path you opened — the path only, never the query string — the page that referred you and the site that page was on, any campaign tags on the URL, whether the layout you saw was desktop, mobile or tablet, which browser family it was (Chrome, Safari, Firefox, Edge, Opera, Samsung Internet or Other, with no version number), a two-letter country code where our hosting provider tells us one, the time, and a visitor id.</p>
+      <p>Six further things are counted by name: viewing a product, viewing a course, adding something to the cart, starting checkout, completing a purchase, and starting a download. Each carries a short record of what it was about — a product's slug, title and price; the item count and total on a purchase; the file and edition on a download.</p>
+      <p>The visitor id is not a cookie and not a device fingerprint. It is a SHA-256 hash of your IP address, your user-agent string, and a random 32-byte salt that is generated fresh at UTC midnight, kept only in the server's memory, and never written down. Within one day the same browser hashes to the same 22-character id, which is what lets us count visitors instead of requests. When the day turns, that salt is gone — not archived, and not derived from any master key, so it cannot be recomputed. Yesterday's ids can never be matched against today's. Nobody, ourselves included, can follow you from one day to the next or turn an id back into an address. (Where our host reports no address at all, the id is built from the browser family and device class alone, which is coarser still.)</p>
+      <p>Your IP address is used to compute that hash and is then discarded. Neither analytics table has a column to put it in.</p>
+      <p>Two things can point at a person rather than at a visitor, and both sit on those six named events — never on a page view. If you are signed in when one fires, the row records your account id; and a completed purchase records your order number, which resolves to an order carrying your email address. Both are now removed after 30 days, leaving the count and nothing else. Inside those 30 days, that event is linkable to you, and we would rather say so here than let you find out from the schema.</p>
+      <p>Within a single day, page views sharing one id can be read in sequence — that is how our dashboard works out which page a visit began on and which it ended on. So it is fair to say we hold one day of anonymous reading. It is not fair to say we hold nothing. Across days there is no sequence left to read.</p>
+      <p>The beacon is JavaScript that runs after the page has drawn. With JavaScript off, or with that one request blocked, nothing is sent and nothing is recorded — and the site behaves exactly the same. We do not try to measure around it.</p>
+    </div>
+
+    <!-- 03 -->
+    <div class="section" id="s03">
+      <h2><span class="num">03</span> What we deliberately do not do</h2>
+      <p>We do not use advertising trackers, we do not build behavioural profiles for targeting, and we do not run third-party analytics that follow you across other websites. There is no Google Analytics here, no advertising pixel, no tag manager, and no third-party script of any kind. The measurement described above is entirely first-party: the beacon posts to this domain, the rows are written to our own database, and nobody else ever receives them.</p>
+      <p>That choice costs us real answers, and it is worth naming which. An identifier that expires nightly cannot tell us how many visitors came back this month, how long the path from first visit to purchase is, or anything else that spans more than a day. We would rather not be able to answer those than hold an identifier that could.</p>
+      <p>It is also why there is no consent banner. Consent is required for storing or reading something on your device — a cookie, a local-storage key, a fingerprint — and we do none of those for measurement, so there is nothing to ask permission for. Deriving an id from a salt that is thrown away every night is the more expensive way to build this. It is the reason you were not asked to click anything.</p>
+      <p>Every response from this site also carries an interest-cohort opt-out, which excludes it from the browser's own advertising-topics scheme, and a strict-origin referrer policy, so a link you follow away from here tells the destination that you came from this site and never which page you were on.</p>
+    </div>
+
+    <!-- 04 -->
+    <div class="section" id="s04">
+      <h2><span class="num">04</span> Why we use it</h2>
+      <p>To deliver what you bought and to keep your download page working.</p>
+      <p>To answer your questions and handle refunds or licensing requests.</p>
+      <p>To send occasional emails about new releases, if and only if you asked for them.</p>
+      <p>To see which pages and products people actually read, which links bring them here, and where the shop loses them. The measurement above is read as counts on an internal dashboard. It is never used to decide what any individual visitor is shown, and it is never used to advertise to you.</p>
+      <p>To meet our legal obligations — Hungarian and EU law requires us to keep transaction records for accounting purposes.</p>
+    </div>
+
+    <!-- 05 -->
+    <div class="section" id="s05">
+      <h2><span class="num">05</span> Legal basis</h2>
+      <p>Order and account data is processed to perform a contract with you. Contact messages are processed on the basis of legitimate interest in answering enquiries. Newsletter emails are processed on the basis of your consent, which you can withdraw at any moment.</p>
+      <p>Site measurement is processed on the basis of our legitimate interest in understanding how our own shop is used, under Article 6(1)(f). The balancing test is what shaped the design rather than something written up afterwards: the identifier expires nightly, nothing is stored on your device, your address is never kept, the data never leaves our servers, and it is never used to target you.</p>
+    </div>
+
+    <!-- 06 -->
+    <div class="section" id="s06">
+      <h2><span class="num">06</span> Who we share it with</h2>
+      <p>Stripe, to process payments. Our email provider, to deliver order confirmations, sign-in codes and any newsletter you asked for. Our hosting provider, which stores the database.</p>
+      <p>That is the complete list. No analytics data leaves our servers at all. We do not sell data, and we do not share it for marketing purposes with anyone.</p>
+      <p>One thing on the site does involve a third party, and it should be stated plainly rather than left in a footnote: the videos on course and product pages are hosted by YouTube. Nothing is requested from YouTube until you press play — the still image you see first is served from this domain, not theirs. Once you press play the player loads from youtube-nocookie.com, and from that moment Google receives your IP address and can record that the video was played, under their policy rather than ours.</p>
+    </div>
+
+    <!-- 07 -->
+    <div class="section" id="s07">
+      <h2><span class="num">07</span> How long we keep it</h2>
+      <p>Page views and named events: 395 days, about 13 months. This is not a promise to remember — a deletion job in the site enforces it, running when the server starts and once a day after that, and the studio can run it by hand against a restored backup.</p>
+      <p>The account id and order number attached to an event: 30 days, removed by the same job. After that the event is a count with nobody attached to it.</p>
+      <p>Contact messages: 2 years, then deleted by the same job.</p>
+      <p>Newsletter subscriptions: until you unsubscribe. The unsubscribe link deletes the record outright — we do not keep a list of the people who left.</p>
+      <p>Sign-in sessions and emailed codes: deleted as soon as they expire, which removes the user-agent string and IP address stored with them.</p>
+      <p>Order records: eight years, as Hungarian accounting law requires. Nothing deletes an order automatically, and an erasure request cannot remove the invoice-level record before those eight years are up. That is the one item on this page the law decides rather than we do.</p>
+      <p>Why 13 months and not longer: it is the longest window our own reports can ask for, plus a month so that window is never half-empty. Nothing here is kept on the grounds that it might be useful one day.</p>
+    </div>
+
+    <!-- 08 -->
+    <div class="section" id="s08">
+      <h2><span class="num">08</span> Cookies, local storage and video</h2>
+      <p>This site sets no advertising cookies and no analytics cookies. It sets two cookies in total, both strictly necessary: one when you sign into your account, one when the studio signs into the admin panel. Both are HttpOnly, neither is readable by JavaScript, and both are removed when you sign out or when the session expires.</p>
+      <p>Your shopping cart is kept in your browser's local storage. It never leaves your device until you go to checkout.</p>
+      <p>Pressing play on a video hands you to youtube-nocookie.com, which may set storage of its own under Google's policy. Until you press it, nothing from YouTube is loaded at all — not even the thumbnail, which we fetch on our own server and serve from this domain.</p>
+    </div>
+
+    <!-- 09 -->
+    <div class="section" id="s09">
+      <h2><span class="num">09</span> Your rights</h2>
+      <p>Under GDPR you can ask for a copy of your data, ask us to correct it, ask us to delete it, object to processing, or ask for it in a portable format.</p>
+      <p>One honest limit, which follows from the design above rather than excusing it: we cannot find you in the analytics data. A page view carries an id we cannot reverse and cannot recompute once its day has passed, so there is nothing there to hand over, correct or delete on request. The exception is an event still inside its 30-day window, which may carry your account id — ask and we will clear it early. Article 11 says we are not required to collect more information about you in order to be able to identify you in that data, and we would rather not.</p>
+      <p>Write to contact@gizmostudio.com and we will action the request within thirty days. If you are not satisfied with our response, you have the right to complain to the Hungarian National Authority for Data Protection and Freedom of Information (NAIH).</p>
+    </div>
+
+    <!-- 10 -->
+    <div class="section" id="s10">
+      <h2><span class="num">10</span> Security</h2>
+      <p>All traffic is encrypted in transit. Passwords — yours and ours — are stored as bcrypt hashes, never in plain text. Session tokens and emailed sign-in codes are stored only as SHA-256 hashes, so a copy of the database cannot be replayed as a login. Access to the production database is limited to the studio.</p>
+    </div>
+
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function() {
+      var SUPABASE_URL = "https://qdafepnnxsvrmkflgyrp.supabase.co";
+      var SUPABASE_KEY = "sb_publishable_MctnNzhNUw9WEuJlTwlQOw_zdsWF875";
+
+      function setBadge(count) {
+        var badge = document.getElementById("navCartBadge");
+        if (!badge) return;
+        count = count || 0;
+        localStorage.setItem("gizmo_cart_count", String(count));
+        if (count > 0) {
+          badge.style.display = "flex";
+          badge.textContent = String(count);
+        } else {
+          badge.style.display = "none";
+        }
+      }
+
+      function updateCartBadge() {
+        var badge = document.getElementById("navCartBadge");
+        if (!badge) return;
+
+        var user = null;
+        try { user = JSON.parse(localStorage.getItem("gizmo_user") || "null"); } catch (e) {}
+
+        // instant paint from cache
+        var cached = parseInt(localStorage.getItem("gizmo_cart_count") || "0", 10) || 0;
+        setBadge(cached);
+
+        if (!user || !user.id || !window.supabase) return;
+
+        var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        client.from("cart_items").select("id").eq("user_id", user.id)
+          .then(function(res) {
+            if (res.error) {
+              console.error(res.error);
+              return;
+            }
+            setBadge((res.data || []).length);
+          });
+      }
+
+      updateCartBadge();
+      window.addEventListener("storage", updateCartBadge);
+    })();
+  </script>
+
+</body>
+</html>
