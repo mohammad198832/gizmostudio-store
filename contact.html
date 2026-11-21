@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Gizmo Studio</title>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+
+  <link rel="prefetch" href="index.html">
+  <link rel="prefetch" href="store.html">
+  <link rel="prefetch" href="category.html">
+  <link rel="prefetch" href="blog.html">
+  <link rel="prefetch" href="cart.html">
+  <link rel="prefetch" href="account.html">
+  <link rel="prefetch" href="contact.html">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { background: #0a0a0f; }
+    html, body { background-color: #0a0a0f; color: #ffffff; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: #0a0a0f;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ========== Navbar ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 1000;
+    }
+
+    .logo {
+      height: 90px;
+      width: auto;
+      margin-left: 100px;
+      transition: transform 0.25s;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 60px;
+      list-style: none;
+      height: 100%;
+      align-items: center;
+    }
+
+    .nav-links > li {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #cccccc;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.25s;
+      padding: 8px 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .nav-links a .arrow {
+      display: inline-block;
+      margin-left: 4px;
+      vertical-align: middle;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links li:hover > a .arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a1f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 20px 24px;
+      min-width: 520px;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      z-index: 1001;
+    }
+
+    .nav-links li:hover .dropdown {
+      display: grid;
+    }
+
+    .dropdown-item {
+      padding: 10px 0;
+    }
+
+    .dropdown-item a {
+      display: block;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      text-decoration: none;
+    }
+
+    .dropdown-item a:hover {
+      color: #ff6b6b;
+    }
+
+    .dropdown-item p {
+      color: #999;
+      font-size: 12.5px;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .badge-new {
+      background: #e63946;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 8px;
+    }
+
+    .badge-free {
+      background: #2a2a35;
+      color: #aaa;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 8px;
+      border: 1px solid #444;
+    }
+
+    .dropdown-header {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 12px;
+      color: #888;
+      letter-spacing: 1px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .cta-btn {
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      will-change: auto;
+    }
+
+    .cta-btn:hover {
+      background: #c1121f;
+    }
+
+    /* ========== Contact Page ========== */
+    .contact-page {
+      padding: 150px 60px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 40px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .breadcrumb a {
+      background: #e63946;
+      color: white;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .breadcrumb span {
+      color: #888;
+    }
+
+    .breadcrumb .current {
+      background: #e63946;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #e63946;
+      margin-bottom: 20px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 30px;
+      height: 2px;
+      background: #e63946;
+    }
+
+    .contact-page h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      color: #ffffff;
+    }
+
+    .contact-page h1 span {
+      color: #ff6b6b;
+    }
+
+    .contact-desc {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #aaaaaa;
+      max-width: 620px;
+      margin-bottom: 60px;
+    }
+
+    /* Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-card {
+      background: #14141a;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .info-card .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(230, 57, 70, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #e63946;
+    }
+
+    .info-card .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .info-card .value {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .info-card .sub {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.45;
+    }
+
+    /* Social icons */
+    .social-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #1c1c24;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ccc;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      background: #e63946;
+      color: white;
+      border-color: #e63946;
+    }
+
+    .social-links a.patreon {
+      width: auto;
+      padding: 0 12px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: #14141a;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 32px 36px;
+    }
+
+    .form-card h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-card .form-desc {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #aaa;
+    }
+
+    .form-group label .required {
+      color: #e63946;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: #0c0c10;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.25s;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: #e63946;
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      cursor: pointer;
+    }
+
+    .form-group select option {
+      background: #1a1a1f;
+      color: #fff;
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .submit-btn:hover {
+      background: #c1121f;
+    }
+
+    .privacy-note {
+      font-size: 12.5px;
+      color: #777;
+      margin-top: 18px;
+      line-height: 1.5;
+    }
+
+    .privacy-note a {
+      color: #aaa;
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .nav-links {
+        display: none;
+      }
+      .logo {
+        margin-left: 0;
+      }
+      .contact-page {
+        padding: 110px 20px 60px;
+      }
+      .contact-page h1 {
+        font-size: 2.5rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  
+    .nav-links > li > a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .nav-links > li > a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 22px;
+      height: 2px;
+      width: 0;
+      background: #e63946;
+      border-radius: 1px;
+    }
+    .nav-links > li > a.active::after {
+      animation: navUnderline 0.4s ease forwards;
+    }
+    @keyframes navUnderline {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+  
+    .icon-btn {
+      position: relative;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      background: #e63946;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      line-height: 1;
+    }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">
+      <img src="logo.png" alt="Gizmo Studio" class="logo">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="#">COURSES</a></li>
+
+      <li>
+        <a href="store.html">STORE <svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+        <div class="dropdown">
+          <div class="dropdown-header">
+            <span>STORE</span>
+            <span>09 items</span>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Blender%20Add-ons">Blender Add-ons <span class="badge-new">NEW</span></a>
+            <p>Tools that remove the repetitive work from modelling</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Smart%20Materials">Smart Materials</a>
+            <p>Layered, parametric materials for Substance Painter</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Textures%20%26%20Patterns">Textures & Patterns</a>
+            <p>Seamless tileables, trims and stencil generators</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Alphas%20%26%20Brushes">Alphas & Brushes</a>
+            <p>Hard-surface alphas, grunge, stitches and IMM brushes</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Base%20Meshes">Base Meshes</a>
+            <p>Game-ready starting points at real-world scale</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Game%20Assets">Game Assets</a>
+            <p>Fully textured props and environment sets</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Substance%20Designer">Substance Designer</a>
+            <p>Node-by-node material build tutorials</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Tutorials">Tutorials</a>
+            <p>Single-project walkthroughs, start to finish</p>
+          </div>
+          <div class="dropdown-item">
+            <a href="category.html?category=Free%20Resources">Free Resources <span class="badge-free">FREE</span></a>
+            <p>Free tutorials and starter files</p>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="#">ASSETS</a></li>
+      <li><a href="#">STUDIO</a></li>
+      <li><a href="blog.html">BLOG</a></li>
+      <li><a href="contact.html" class="active">CONTACT</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="cart.html" class="icon-btn" title="Cart">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.4.4-.1 1.1.5 1.1H19M17 21a1 1 0 100-2 1 1 0 000 2zM9 21a1 1 0 100-2 1 1 0 000 2z"/>
+        </svg>
+      <span class="cart-badge" id="navCartBadge">0</span></a>
+      <a href="account.html" class="icon-btn" title="Account" style="text-decoration:none;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 0v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </a>
+      <button class="cta-btn">START LEARNING</button>
+    </div>
+  </nav>
+
+  <!-- Contact Content -->
+  <div class="contact-page">
+    <div class="breadcrumb">
+      <a href="index.html">HOME</a>
+      <span>›</span>
+      <span class="current">CONTACT</span>
+    </div>
+
+    <div class="section-label">GET IN TOUCH</div>
+
+    <h1>Have a question? <span>Ask it.</span></h1>
+
+    <p class="contact-desc">
+      Whether it is about one of the courses, a product in the store, a licensing question or an outsourcing brief — send it over and you will get a real answer.
+    </p>
+
+    <div class="contact-grid">
+      <!-- Left Info Cards -->
+      <div class="info-cards">
+        <!-- Email -->
+        <div class="info-card">
+          <div class="icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="label">EMAIL</div>
+            <div class="value">contact@gizmostudio.com</div>
+            <div class="sub">The fastest route for anything order-related.</div>
+          </div>
+        </div>
+
+        <!-- Registered Company -->
+        <div class="info-card">
+          <div class="icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="label">REGISTERED COMPANY</div>
+            <div class="value">Gizmo Studio</div>
+            <div class="sub">Operating since 2020</div>
+          </div>
+        </div>
+
+        <!-- Studio Address -->
+        <div class="info-card">
+          <div class="icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="label">STUDIO ADDRESS</div>
+            <div class="value">Vaci ut 47/E — White House Office — Spaces<br>Budapest, Hungary<br>Postal code 1134</div>
+          </div>
+        </div>
+
+        <!-- Response Time -->
+        <div class="info-card">
+          <div class="icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div>
+            <div class="label">RESPONSE TIME</div>
+            <div class="value">Usually within one working day. Order and refund requests are handled first.</div>
+          </div>
+        </div>
+
+        <!-- Elsewhere -->
+        <div class="info-card">
+          <div class="icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="label">ELSEWHERE</div>
+            <div class="social-links">
+              <a href="#" title="YouTube">▶</a>
+              <a href="#" title="Instagram">IG</a>
+              <a href="#" title="Facebook">f</a>
+              <a href="#" title="X / Twitter">𝕏</a>
+              <a href="#" class="patreon" title="Patreon">PATREON</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form -->
+      <div class="form-card">
+        <h2>Send a message</h2>
+        <p class="form-desc">Tell us what you need and we will get back to you shortly.</p>
+
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label>FIRST NAME <span class="required">*</span></label>
+              <input type="text" required>
+            </div>
+            <div class="form-group">
+              <label>LAST NAME</label>
+              <input type="text">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full">
+              <label>EMAIL <span class="required">*</span></label>
+              <input type="email" placeholder="you@studio.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full">
+              <label>SUBJECT</label>
+              <select>
+                <option value="" disabled selected>Choose one...</option>
+                <option value="course">Course Question</option>
+                <option value="store">Store / Product</option>
+                <option value="licensing">Licensing</option>
+                <option value="outsourcing">Outsourcing Brief</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full">
+              <label>MESSAGE <span class="required">*</span></label>
+              <textarea placeholder="Leave us a message..." required></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            SEND MESSAGE
+          </button>
+
+          <p class="privacy-note">
+            We use your address only to reply to this message. Nothing is shared with anyone else — see the <a href="privacy.html" style="color:#aaa;text-decoration:underline;">privacy policy</a>.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function() {
+      var SUPABASE_URL = "https://qdafepnnxsvrmkflgyrp.supabase.co";
+      var SUPABASE_KEY = "sb_publishable_MctnNzhNUw9WEuJlTwlQOw_zdsWF875";
+
+      function setBadge(count) {
+        var badge = document.getElementById("navCartBadge");
+        if (!badge) return;
+        count = count || 0;
+        localStorage.setItem("gizmo_cart_count", String(count));
+        if (count > 0) {
+          badge.style.display = "flex";
+          badge.textContent = String(count);
+        } else {
+          badge.style.display = "none";
+        }
+      }
+
+      function updateCartBadge() {
+        var badge = document.getElementById("navCartBadge");
+        if (!badge) return;
+
+        var user = null;
+        try { user = JSON.parse(localStorage.getItem("gizmo_user") || "null"); } catch (e) {}
+
+        // instant paint from cache
+        var cached = parseInt(localStorage.getItem("gizmo_cart_count") || "0", 10) || 0;
+        setBadge(cached);
+
+        if (!user || !user.id || !window.supabase) return;
+
+        var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        client.from("cart_items").select("id").eq("user_id", user.id)
+          .then(function(res) {
+            if (res.error) {
+              console.error(res.error);
+              return;
+            }
+            setBadge((res.data || []).length);
+          });
+      }
+
+      updateCartBadge();
+      window.addEventListener("storage", updateCartBadge);
+    })();
+  </script>
+
+</body>
+</html>
