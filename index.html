@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gizmo Studio</title>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+
+  <link rel="prefetch" href="index.html">
+  <link rel="prefetch" href="store.html">
+  <link rel="prefetch" href="category.html">
+  <link rel="prefetch" href="blog.html">
+  <link rel="prefetch" href="cart.html">
+  <link rel="prefetch" href="account.html">
+  <link rel="prefetch" href="contact.html">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { background: #0a0a0f; }
+    html, body { background-color: #0a0a0f; color: #ffffff; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: #0a0a0f;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ========== Navbar ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 1000;
+    }
+
+    .logo {
+      height: 90px;
+      width: auto;
+      margin-left: 100px; /* کمی به سمت راست */
+      transition: transform 0.25s;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 60px;
+      list-style: none;
+      height: 100%;
+      align-items: center;
+    }
+
+    .nav-links > li {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #cccccc;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.25s;
+      padding: 8px 0;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-links a .arrow {
+      display: inline-block;
+      margin-left: 4px;
+      vertical-align: middle;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links li:hover > a .arrow {
+      transform: rotate(180deg);
+    }
+
+    /* ========== Dropdown ========== */
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a1f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 20px 24px;
+      min-width: 520px;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      z-index: 1001;
+    }
+
+    .nav-links li:hover .dropdown {
+      display: grid;
+    }
+
+    .dropdown-item {
+      padding: 10px 0;
+    }
+
+    .dropdown-item a {
+      display: block;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      text-decoration: none;
+    }
+
+    .dropdown-item a:hover {
+      color: #ff6b6b;
+    }
+
+    .dropdown-item p {
+      color: #999;
+      font-size: 12.5px;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .badge-new {
+      background: #e63946;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .badge-free {
+      background: #2a2a35;
+      color: #aaa;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 8px;
+      border: 1px solid #444;
+    }
+
+    .dropdown-header {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 12px;
+      color: #888;
+      letter-spacing: 1px;
+    }
+
+    /* ========== Right side ========== */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .cta-btn {
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      will-change: auto;
+    }
+
+    .cta-btn:hover {
+      background: #c1121f;
+    }
+
+    /* ========== Hero Section ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 150px 0 80px;
+      position: relative;
+      background: radial-gradient(ellipse at 70% 50%, rgba(40, 20, 60, 0.35) 0%, transparent 60%),
+                  #000000;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      max-width: 620px;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: #ddd;
+      margin-bottom: 28px;
+    }
+
+    .badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #e63946;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: 4.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: #ffffff;
+    }
+
+    .hero h1 span {
+      color: #ff6b6b;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: #bbbbbb;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: #c1121f;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .hero-visual {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: radial-gradient(circle at center, rgba(80, 30, 100, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .nav-links {
+        display: none;
+      }
+      .logo {
+        margin-left: 0;
+      }
+      .hero {
+        padding: 110px 0 60px;
+      }
+      .hero-inner {
+        padding: 0 20px;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+
+  
+    .nav-links > li > a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .nav-links > li > a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 22px;
+      height: 2px;
+      width: 0;
+      background: #e63946;
+      border-radius: 1px;
+    }
+    .nav-links > li > a.active::after {
+      animation: navUnderline 0.4s ease forwards;
+    }
+    @keyframes navUnderline {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+  
+    .icon-btn {
+      position: relative;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      background: #e63946;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      line-height: 1;
+    }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html"><img src="logo.png" alt="Gizmo Studio" class="logo"></a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">HOME</a></li>
+      
+      <li>
+        <a href="#">COURSES</a>
+      </li>
+
+      <!-- STORE with Dropdown -->
+      <li>
+        <a href="store.html">STORE <svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+        <div class="dropdown">
+          <div class="dropdown-header">
+            <span>STORE</span>
+            <span>09 items</span>
+          </div>
+
+          <div class="dropdown-item">
+            <a href="category.html?category=Blender%20Add-ons">Blender Add-ons <span class="badge-new">NEW</span></a>
+            <p>Tools that remove the repetitive work from modelling</p>
+          </div>
+
+          <div class="dropdown-item">
+            <a href="category.html?category=Smart%20Materials">Smart Materials</a>
+            <p>Layered, parametric materials for Substance Painter</p>
+          </div>
+
+          <div class="dropdown-item">
+            <a href="category.html?category=Textures%20%26%20Patterns">Textures & Patterns</a>
+            <p>Seamless tileables, trims and stencil generators</p>
+          </div>
+
+          <div class="dropdown-item">
+            <a href="category.html?category=Alphas%20%26%20Brushes">Alphas & Brushes</a>
+            <p>Hard-surface alphas, grunge, stitches and IMM brushes</p>
+          </div>
+
+          <div class="dropdown-item">
+            <a href="category.html?category=Base%20Meshes">Base Meshes</a>
+            <p>Game-ready starting points at real-world scale</p>
+          </div>
+
+          <div class="dropdown-item">
+            <a href="category.html?category=Game%20Assets">Game Assets</a>
+            <p>Fully textured props and environment sets</p>
+          </div>
+
+          <div class="dropdown-item">
+            <a href="category.html?category=Substance%20Designer">Substance Designer</a>
+            <p>Node-by-node material build tutorials</p>
+          </div>
+
+          <div class="dropdown-item">
+            <a href="category.html?category=Tutorials">Tutorials</a>
+            <p>Single-project walkthroughs, start to finish</p>
+          </div>
+
+          <div class="dropdown-item">
+            <a href="category.html?category=Free%20Resources">Free Resources <span class="badge-free">FREE</span></a>
+            <p>Free tutorials and starter files</p>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="#">ASSETS</a></li>
+      <li><a href="#">STUDIO</a></li>
+      <li><a href="blog.html">BLOG</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="cart.html" class="icon-btn" title="Cart">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.4.4-.1 1.1.5 1.1H19M17 21a1 1 0 100-2 1 1 0 000 2zM9 21a1 1 0 100-2 1 1 0 000 2z"/>
+        </svg>
+      <span class="cart-badge" id="navCartBadge">0</span></a>
+      <a href="account.html" class="icon-btn" title="Account" style="text-decoration:none;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 0v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </a>
+      <button class="cta-btn">START LEARNING</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+    <div class="hero-content">
+      <div class="badge">TOP ARTSTATION MARKETPLACE SELLER</div>
+      
+      <h1>Master 3D<br><span>texturing.</span></h1>
+      
+      <p>Courses and asset libraries by Gizmo Studio,<br>taught to thousands of artists worldwide.</p>
+      
+      <div class="hero-buttons">
+        <button class="btn-primary">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          START A COURSE
+        </button>
+        <button class="btn-secondary">358 ASSETS →</button>
+      </div>
+    </div>
+
+    </div>
+    <div class="hero-visual"></div>
+  </section>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function() {
+      var SUPABASE_URL = "https://qdafepnnxsvrmkflgyrp.supabase.co";
+      var SUPABASE_KEY = "sb_publishable_MctnNzhNUw9WEuJlTwlQOw_zdsWF875";
+
+      function setBadge(count) {
+        var badge = document.getElementById("navCartBadge");
+        if (!badge) return;
+        count = count || 0;
+        localStorage.setItem("gizmo_cart_count", String(count));
+        if (count > 0) {
+          badge.style.display = "flex";
+          badge.textContent = String(count);
+        } else {
+          badge.style.display = "none";
+        }
+      }
+
+      function updateCartBadge() {
+        var badge = document.getElementById("navCartBadge");
+        if (!badge) return;
+
+        var user = null;
+        try { user = JSON.parse(localStorage.getItem("gizmo_user") || "null"); } catch (e) {}
+
+        // instant paint from cache
+        var cached = parseInt(localStorage.getItem("gizmo_cart_count") || "0", 10) || 0;
+        setBadge(cached);
+
+        if (!user || !user.id || !window.supabase) return;
+
+        var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        client.from("cart_items").select("id").eq("user_id", user.id)
+          .then(function(res) {
+            if (res.error) {
+              console.error(res.error);
+              return;
+            }
+            setBadge((res.data || []).length);
+          });
+      }
+
+      updateCartBadge();
+      window.addEventListener("storage", updateCartBadge);
+    })();
+  </script>
+
+</body>
+</html>
