@@ -5,31 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign in - Gizmo Studio</title>
 
-  <script>
-    (function () {
-      try {
-        var u = JSON.parse(localStorage.getItem("gizmo_user") || "null");
-        if (u && u.email) {
-          window.location.replace("account.html");
-        }
-      } catch (e) {}
-    })();
-  </script>
-
-
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-
   <link rel="prefetch" href="index.html">
   <link rel="prefetch" href="store.html">
-  <link rel="prefetch" href="category.html">
-  <link rel="prefetch" href="blog.html">
-  <link rel="prefetch" href="cart.html">
+  <link rel="prefetch" href="register.html">
   <link rel="prefetch" href="account.html">
-  <link rel="prefetch" href="contact.html">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -164,28 +148,7 @@
       text-decoration: none;
     }
     .back-home:hover { color: #ccc; }
-  
-    .icon-btn {
-      position: relative;
-    }
-    .cart-badge {
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      min-width: 18px;
-      height: 18px;
-      background: #e63946;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 20px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 0 5px;
-      line-height: 1;
-    }
-</style>
+  </style>
 </head>
 <body>
   <div class="login-wrapper">
@@ -226,20 +189,12 @@
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     // If already logged in, go to account
-    try {
-      const existing = JSON.parse(localStorage.getItem("gizmo_user") || "null");
-      if (existing && existing.email) {
-        window.location.href = "account.html";
+    (async function() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) {
+        window.location.replace("account.html");
       }
-    } catch {}
-
-    async function hashPassword(password) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(password);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
-    }
+    })();
 
     document.getElementById("loginForm").addEventListener("submit", async function(e) {
       e.preventDefault();
@@ -254,40 +209,24 @@
       submitBtn.textContent = "SIGNING IN...";
 
       try {
-        const passwordHash = await hashPassword(password);
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
 
-        const { data, error } = await supabaseClient
-          .from("users")
-          .select("id, email, name, password_hash")
-          .eq("email", email)
-          .limit(1);
+        if (error) throw error;
 
-        if (error) throw new Error(error.message);
-
-        const user = data && data[0];
-        if (!user || user.password_hash !== passwordHash) {
-          throw new Error("Invalid email or password.");
-        }
-
-        localStorage.setItem("gizmo_user", JSON.stringify({
-          id: user.id,
-          email: user.email,
-          name: user.name || ""
-        }));
-
-        // sync cart badge count from database
-        try {
-          const { data: cartRows } = await supabaseClient
-            .from("cart_items")
-            .select("id")
-            .eq("user_id", user.id);
-          localStorage.setItem("gizmo_cart_count", String((cartRows || []).length));
-        } catch (e) {}
-
+        // Success — go to account
         window.location.href = "account.html";
 
       } catch (err) {
-        errorMsg.textContent = err.message || "Sign in failed.";
+        let message = err.message || "Sign in failed.";
+        if (message.includes("Invalid login credentials") || message.includes("invalid_credentials")) {
+          message = "Invalid email or password.";
+        } else if (message.includes("Email not confirmed") || message.includes("email_not_confirmed")) {
+          message = "Please confirm your email first. Check your inbox for the confirmation link.";
+        }
+        errorMsg.textContent = message;
         errorMsg.style.display = "block";
         submitBtn.disabled = false;
         submitBtn.textContent = "CONTINUE";
