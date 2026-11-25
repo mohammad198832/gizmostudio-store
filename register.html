@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create account - Gizmo Studio</title>
 
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
   <link rel="prefetch" href="index.html">
   <link rel="prefetch" href="store.html">
-  <link rel="prefetch" href="category.html">
-  <link rel="prefetch" href="blog.html">
-  <link rel="prefetch" href="cart.html">
+  <link rel="prefetch" href="login.html">
   <link rel="prefetch" href="account.html">
-  <link rel="prefetch" href="contact.html">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -102,52 +104,22 @@
       margin-bottom: 18px;
       display: none;
     }
+    .success-msg {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #4ade80;
+      padding: 16px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      display: none;
+    }
     .bottom-link { text-align: center; font-size: 13.5px; color: #999; }
     .bottom-link a { color: #e63946; text-decoration: none; font-weight: 500; margin-left: 4px; }
     .bottom-link a:hover { color: #ff6b6b; }
     .back-home { margin-top: 28px; font-size: 13.5px; color: #777; text-decoration: none; }
     .back-home:hover { color: #ccc; }
-  
-    .nav-links > li > a {
-      position: relative;
-    }
-    .nav-links > li > a.active::after,
-    .nav-links > li > a.current::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      background: #e63946;
-      border-radius: 2px;
-    }
-
-  
-    .icon-btn {
-      position: relative;
-    }
-    .cart-badge {
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      min-width: 18px;
-      height: 18px;
-      background: #e63946;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 20px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 0 5px;
-      line-height: 1;
-    }
-
-  
-    body { opacity: 1; animation: pageFade 0.18s ease-out; }
-    @keyframes pageFade { from { opacity: 0.65; } to { opacity: 1; } }
   </style>
 </head>
 <body>
@@ -157,23 +129,24 @@
     </a>
     <div class="login-card">
       <h1>Create your account</h1>
-      <p class="subtitle">We'll email you a 6-digit code to activate it. Everything you buy — and every free item you claim — stays in your library forever.</p>
+      <p class="subtitle">We'll send a confirmation link to your email. After you confirm, you can sign in and access your library forever.</p>
 
       <div class="error-msg" id="errorMsg"></div>
+      <div class="success-msg" id="successMsg"></div>
 
       <form id="registerForm">
         <div class="form-group">
           <label>NAME</label>
-          <input type="text" id="name" name="name">
+          <input type="text" id="name" name="name" autocomplete="name">
         </div>
         <div class="form-group">
           <label>EMAIL <span class="required">*</span></label>
-          <input type="email" id="email" name="email" placeholder="you@studio.com" required>
+          <input type="email" id="email" name="email" placeholder="you@studio.com" required autocomplete="email">
         </div>
         <div class="form-group">
           <label>PASSWORD <span class="required">*</span></label>
-          <input type="password" id="password" name="password" required minlength="10">
-          <div class="hint">At least 10 characters. Longer beats complicated.</div>
+          <input type="password" id="password" name="password" required minlength="8" autocomplete="new-password">
+          <div class="hint">At least 8 characters.</div>
         </div>
         <button type="submit" class="continue-btn" id="submitBtn">CREATE ACCOUNT</button>
       </form>
@@ -186,45 +159,63 @@
   </div>
 
   <script>
-    const WORKER_URL = "https://gizmo-auth.mohammad-bab-1367.workers.dev";
+    const SUPABASE_URL = "https://qdafepnnxsvrmkflgyrp.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_MctnNzhNUw9WEuJlTwlQOw_zdsWF875";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // If already logged in, go to account
+    (async function() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) {
+        window.location.replace("account.html");
+      }
+    })();
 
     document.getElementById("registerForm").addEventListener("submit", async function(e) {
       e.preventDefault();
 
       const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
+      const email = document.getElementById("email").value.trim().toLowerCase();
       const password = document.getElementById("password").value;
       const errorMsg = document.getElementById("errorMsg");
+      const successMsg = document.getElementById("successMsg");
       const submitBtn = document.getElementById("submitBtn");
+      const form = document.getElementById("registerForm");
 
       errorMsg.style.display = "none";
+      successMsg.style.display = "none";
       submitBtn.disabled = true;
-      submitBtn.textContent = "SENDING...";
+      submitBtn.textContent = "CREATING...";
 
       try {
-        // ذخیره موقت اطلاعات در localStorage برای استفاده در صفحه activate
-        localStorage.setItem("pending_user", JSON.stringify({ name, email, password }));
-
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "send-code",
-            email: email,
-            name: name
-          })
+        const { data, error } = await supabaseClient.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              name: name || ""
+            },
+            emailRedirectTo: window.location.origin + "/account.html"
+          }
         });
 
-        const data = await res.json();
+        if (error) throw error;
 
-        if (!res.ok || data.error) {
-          throw new Error(data.error || "Failed to send code");
-        }
-
-        window.location.href = "activate.html?email=" + encodeURIComponent(email);
+        // With Confirm email enabled, session is null until they confirm
+        form.style.display = "none";
+        successMsg.innerHTML = `
+          <strong>Check your email</strong><br>
+          We sent a confirmation link to <strong>${email}</strong>.<br>
+          Click the link in the email to activate your account, then sign in.
+        `;
+        successMsg.style.display = "block";
 
       } catch (err) {
-        errorMsg.textContent = err.message || "Something went wrong. Please try again.";
+        let message = err.message || "Something went wrong. Please try again.";
+        if (message.includes("already registered") || message.includes("User already registered")) {
+          message = "This email is already registered. Please sign in instead.";
+        }
+        errorMsg.textContent = message;
         errorMsg.style.display = "block";
         submitBtn.disabled = false;
         submitBtn.textContent = "CREATE ACCOUNT";
