@@ -57,7 +57,7 @@
     .logo {
       height: 90px;
       width: auto;
-      margin-left: 100px; /* کمی به سمت راست */
+      margin-left: 100px;
       transition: transform 0.25s;
     }
 
@@ -556,21 +556,21 @@
         }
       }
 
-      function updateCartBadge() {
+      async function updateCartBadge() {
         var badge = document.getElementById("navCartBadge");
         if (!badge) return;
-
-        var user = null;
-        try { user = JSON.parse(localStorage.getItem("gizmo_user") || "null"); } catch (e) {}
 
         // instant paint from cache
         var cached = parseInt(localStorage.getItem("gizmo_cart_count") || "0", 10) || 0;
         setBadge(cached);
 
-        if (!user || !user.id || !window.supabase) return;
+        if (!window.supabase) return;
 
         var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        client.from("cart_items").select("id").eq("user_id", user.id)
+        var { data: { session } } = await client.auth.getSession();
+        if (!session || !session.user) return;
+
+        client.from("cart_items").select("id").eq("user_id", session.user.id)
           .then(function(res) {
             if (res.error) {
               console.error(res.error);
