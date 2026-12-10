@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<rect width="128" height="128" fill="#000"/>
+<path d="M64 12 116 35 64 59 12 35Z" fill="#ff1717" stroke="#ff7777" stroke-width="2"/>
+<path d="M12 35 64 59 64 116 12 92Z" fill="#e90000" stroke="#ff7777" stroke-width="2"/>
+<path d="M116 35 64 59 64 116 116 92Z" fill="#b90000" stroke="#ff7777" stroke-width="2"/>
+<path d="M64 12 116 35 64 59 12 35Z" fill="#ff2020" opacity=".92"/>
+<text x="37" y="82" font-family="Arial,sans-serif" font-size="35" font-weight="bold" text-anchor="middle" fill="#fff" transform="rotate(15 37 82)">3</text>
+<text x="89" y="84" font-family="Arial,sans-serif" font-size="39" font-weight="bold" text-anchor="middle" fill="#fff" transform="rotate(-15 89 84)">D</text>
+</svg>
