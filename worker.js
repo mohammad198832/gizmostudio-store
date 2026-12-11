@@ -40,7 +40,11 @@ function awsEncode(value) {
 function canonicalQuery(entries) {
   return entries
     .map(([key, value]) => [awsEncode(key), awsEncode(String(value))])
-    .sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]))
+    .sort((a, b) => {
+      if (a[0] !== b[0]) return a[0] < b[0] ? -1 : 1;
+      if (a[1] !== b[1]) return a[1] < b[1] ? -1 : 1;
+      return 0;
+    })
     .map(([key, value]) => key + "=" + value)
     .join("&");
 }
