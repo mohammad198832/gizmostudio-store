@@ -3,6 +3,7 @@
   "name": "gizmostudio-store",
   "main": "./worker.js",
   "compatibility_date": "2026-12-11",
+  "keep_vars": true,
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
